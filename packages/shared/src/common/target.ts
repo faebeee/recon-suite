@@ -66,6 +66,49 @@ export const portSchema = z.coerce.number().int().min(1).max(MAX_PORT);
  */
 export const portListSchema = z.array(portSchema).min(1).max(MAX_PORT);
 
+/** Longest accepted port spec string (plenty for hand-written lists, keeps bodies small). */
+export const MAX_PORT_SPEC_LENGTH = 4096;
+
+/**
+ * Expands a port spec like "22, 80 8000-8010" or "1-65535" into sorted, unique ports.
+ * Returns an error message for the first invalid part instead of guessing.
+ */
+export function parsePortSpec(
+  spec: string,
+): { ports: number[] } | { error: string } {
+  const seen = new Set<number>();
+  for (const part of spec.split(/[\s,]+/).filter(Boolean)) {
+    const match = /^(\d+)(?:-(\d+))?$/.exec(part);
+    const from = match ? Number(match[1]) : NaN;
+    const to = match?.[2] === undefined ? from : Number(match[2]);
+    if (!match || from < 1 || to > MAX_PORT || from > to) {
+      return {
+        error: `Invalid port "${part}": use ports or ranges between 1 and ${MAX_PORT}, e.g. 22, 80, 8000-8010`,
+      };
+    }
+    for (let port = from; port <= to; port++) seen.add(port);
+  }
+  if (seen.size === 0) return { error: 'Enter at least one port' };
+  return { ports: [...seen].sort((a, b) => a - b) };
+}
+
+/**
+ * Ports field of the port-scanning tools: either an explicit list or a spec string
+ * ("22, 80, 8000-8010", "1-65535"). Clients send the spec string so that large scans stay a
+ * tiny request; the API expands it to the full list when it validates the body.
+ */
+export const portsSchema = z
+  .union([portListSchema, z.string().max(MAX_PORT_SPEC_LENGTH)])
+  .transform((value, ctx) => {
+    if (typeof value !== 'string') return value;
+    const result = parsePortSpec(value);
+    if ('error' in result) {
+      ctx.addIssue({ code: 'custom', message: result.error });
+      return z.NEVER;
+    }
+    return result.ports;
+  });
+
 export function isIpLiteral(value: string): boolean {
   return ipSchema.safeParse(value).success;
 }

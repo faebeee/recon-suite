@@ -85,4 +85,21 @@ describe('App (e2e)', () => {
       .post('/api/tools/ports')
       .send({ target: '127.0.0.1', ports: [1], timeoutMs: 500 })
       .expect(200));
+
+  it('expands a port spec string on the server', async () => {
+    const res = await request(app.getHttpServer())
+      .post('/api/tools/ports')
+      .send({ target: '127.0.0.1', ports: '1-3', timeoutMs: 500 })
+      .expect(200);
+    const body = res.body as { data: { results: { port: number }[] } };
+    expect(body.data.results.map((r) => r.port)).toEqual([1, 2, 3]);
+  });
+
+  it('rejects an invalid port spec with a readable message', async () => {
+    const res = await request(app.getHttpServer())
+      .post('/api/tools/ports')
+      .send({ target: '127.0.0.1', ports: '22, 70000' })
+      .expect(400);
+    expect(JSON.stringify(res.body)).toContain('Invalid port');
+  });
 });

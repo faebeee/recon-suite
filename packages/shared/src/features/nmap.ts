@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Finding } from '../common/finding.js';
-import { hostSchema, portListSchema } from '../common/target.js';
+import { hostSchema, portsSchema } from '../common/target.js';
 
 /** nmap's own "most common ports" lists. */
 export const NMAP_TOP_PORTS = [100, 1000] as const;
@@ -13,7 +13,7 @@ export const nmapInputSchema = z.object({
     .union([z.literal(NMAP_TOP_PORTS[0]), z.literal(NMAP_TOP_PORTS[1])])
     .default(100),
   /** Explicit TCP ports instead of the top-ports list. */
-  ports: portListSchema.optional(),
+  ports: portsSchema.optional(),
   /** Probe open ports to identify service, product and version (`-sV`). */
   serviceDetection: z.boolean().default(true),
 });

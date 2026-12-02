@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { hostSchema, portListSchema } from '../common/target.js';
+import { hostSchema, portsSchema } from '../common/target.js';
 
 /** Ports where the server speaks first, so one passive read gets a banner. */
 export const BANNER_DEFAULT_PORTS = [
@@ -11,7 +11,7 @@ export const IMPLICIT_TLS_PORTS = [465, 636, 993, 995];
 
 export const bannerGrabInputSchema = z.object({
   target: hostSchema,
-  ports: portListSchema.default([...BANNER_DEFAULT_PORTS]),
+  ports: portsSchema.default([...BANNER_DEFAULT_PORTS]),
   timeoutMs: z.number().int().min(500).max(8000).default(3000),
 });
 export type BannerGrabInput = z.input<typeof bannerGrabInputSchema>;

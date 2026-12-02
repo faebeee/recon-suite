@@ -7,7 +7,6 @@ import {
   ToolPage,
   ToolResultView,
 } from '@/components/tool';
-import { parsePorts } from '@/lib/ports';
 import { useToolRunner } from '@/lib/use-tool-runner';
 import { BannerGrabResults } from './banner-grab-results';
 import { bannerGrabIntelView } from './banner-grab-intel-view';
@@ -22,7 +21,7 @@ export function BannerGrabTool({ initialTarget }: { initialTarget?: string }) {
   const [timeoutMs, setTimeoutMs] = useState(3000);
   const runner = useToolRunner('banner-grab', {
     initialTarget,
-    buildInput: (target) => ({ target, ports: parsePorts(ports), timeoutMs }),
+    buildInput: (target) => ({ target, ports, timeoutMs }),
   });
 
   return (

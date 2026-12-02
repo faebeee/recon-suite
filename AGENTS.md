@@ -124,7 +124,7 @@ apps/web/src/
 2. Internal targets are always reachable, so the network binding (rule 6) is the only thing
    keeping the API from being an SSRF proxy. Do not loosen it.
 3. Bound everything: timeouts on every outbound call, response size limits (`readTextLimited`),
-   capped list sizes in schemas (port lists use `portListSchema`, any number of ports up to 65535), concurrency limits (`mapConcurrent`).
+   capped list sizes in schemas (port fields use `portsSchema`: a list or a spec string like `"1-65535"` that the API expands, so clients never send huge arrays), concurrency limits (`mapConcurrent`).
    Exception: nmap scans (Nmap Scan, Network Scan, Host Scan sweep) run without a time limit
    (`ToolExecService.run(..., { timeoutMs: null })`) and without a cap on parallel scans.
 4. Keep tools at the level of a standard recon toolkit. Do not add exploitation, brute-forcing of

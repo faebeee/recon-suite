@@ -7,7 +7,6 @@ import {
   ToolPage,
   ToolResultView,
 } from '@/components/tool';
-import { parsePorts } from '@/lib/ports';
 import { useToolRunner } from '@/lib/use-tool-runner';
 import { NmapResults } from './nmap-results';
 import { nmapIntelView } from './nmap-intel-view';
@@ -33,7 +32,7 @@ export function NmapTool({ initialTarget }: { initialTarget?: string }) {
     buildInput: (target) => ({
       target,
       topPorts: mode === 'top-1000' ? 1000 : 100,
-      ports: mode === 'custom' ? parsePorts(custom) : undefined,
+      ports: mode === 'custom' ? custom : undefined,
       serviceDetection: detection === 'on',
     }),
   });

@@ -7,7 +7,6 @@ import {
   ToolPage,
   ToolResultView,
 } from '@/components/tool';
-import { parsePorts } from '@/lib/ports';
 import { useToolRunner } from '@/lib/use-tool-runner';
 import { PortsResults } from './ports-results';
 import { portsIntelView } from './ports-intel-view';
@@ -24,8 +23,7 @@ export function PortsTool({ initialTarget }: { initialTarget?: string }) {
     initialTarget,
     buildInput: (target) => ({
       target,
-      ports:
-        preset === 'custom' ? parsePorts(custom) : [...PORT_PRESETS[preset]],
+      ports: preset === 'custom' ? custom : [...PORT_PRESETS[preset]],
     }),
   });
 

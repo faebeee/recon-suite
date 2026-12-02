@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { hostSchema, portListSchema } from '../common/target.js';
+import { hostSchema, portsSchema } from '../common/target.js';
 
 export const WELL_KNOWN_PORTS: Record<number, string> = {
   21: 'ftp',
@@ -37,7 +37,7 @@ export const PORT_PRESETS = {
 
 export const portsInputSchema = z.object({
   target: hostSchema,
-  ports: portListSchema.default([...PORT_PRESETS.common]),
+  ports: portsSchema.default([...PORT_PRESETS.common]),
   timeoutMs: z.number().int().min(250).max(5000).default(1500),
 });
 export type PortsInput = z.input<typeof portsInputSchema>;
