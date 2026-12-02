@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { hostSchema, portSchema } from '../common/target.js';
+import { hostSchema, portListSchema } from '../common/target.js';
 
 export const WELL_KNOWN_PORTS: Record<number, string> = {
   21: 'ftp',
@@ -35,15 +35,9 @@ export const PORT_PRESETS = {
   database: [1433, 3306, 5432, 6379, 9200, 27017],
 } as const satisfies Record<string, readonly number[]>;
 
-export const MAX_PORTS_PER_SCAN = 64;
-
 export const portsInputSchema = z.object({
   target: hostSchema,
-  ports: z
-    .array(portSchema)
-    .min(1)
-    .max(MAX_PORTS_PER_SCAN)
-    .default([...PORT_PRESETS.common]),
+  ports: portListSchema.default([...PORT_PRESETS.common]),
   timeoutMs: z.number().int().min(250).max(5000).default(1500),
 });
 export type PortsInput = z.input<typeof portsInputSchema>;

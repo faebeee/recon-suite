@@ -43,7 +43,7 @@ Turborepo monorepo with a feature-driven architecture.
 | W-14 | API Discovery            | active  | OpenAPI/Swagger specs with endpoint list, Swagger UI/ReDoc, GraphQL introspection               |
 | W-15 | Dir Buster               | active  | Directory and file discovery from a wordlist, soft-404 filter, listings and backups flagged     |
 | W-16 | Gobuster                 | active  | `gobuster dir` on the API host with installed wordlists (dirb, DirBuster, SecLists), time limit |
-| N-01 | Port Probe               | active  | TCP connect check on preset or custom ports (max 64)                                            |
+| N-01 | Port Probe               | active  | TCP connect check on preset or custom ports (up to all 65535)                                   |
 | N-02 | Host Scan                | local   | Live hosts, MACs and vendors on the scanner's subnet (`nmap -sn`)                               |
 | N-03 | Banner Grab              | active  | Service greetings (SSH, SMTP, FTP, IMAP, POP3, MySQL) with product and version                  |
 | N-04 | Nmap Scan                | active  | nmap TCP scan (top 100/1000 or custom ports) with service/version detection                     |

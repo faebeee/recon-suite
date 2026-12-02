@@ -56,7 +56,15 @@ export const httpUrlSchema = z
     }),
   );
 
-export const portSchema = z.coerce.number().int().min(1).max(65535);
+export const MAX_PORT = 65535;
+
+export const portSchema = z.coerce.number().int().min(1).max(MAX_PORT);
+
+/**
+ * A list of TCP ports. Any number of ports up to the whole port space (1-65535) is allowed;
+ * the length cap only stops a request from carrying more entries than there are ports.
+ */
+export const portListSchema = z.array(portSchema).min(1).max(MAX_PORT);
 
 export function isIpLiteral(value: string): boolean {
   return ipSchema.safeParse(value).success;

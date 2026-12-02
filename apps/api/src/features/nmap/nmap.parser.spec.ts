@@ -1,4 +1,9 @@
-import { buildNmapArgs, nmapFindings, parseNmapXml } from './nmap.parser.js';
+import {
+  buildNmapArgs,
+  formatPortRanges,
+  nmapFindings,
+  parseNmapXml,
+} from './nmap.parser.js';
 
 const XML = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE nmaprun>
@@ -106,6 +111,19 @@ describe('buildNmapArgs', () => {
     ]);
     expect(args).not.toContain('--top-ports');
     expect(args.at(-1)).toBe('2001:db8::1');
+  });
+});
+
+describe('formatPortRanges', () => {
+  it('dedupes, sorts and collapses consecutive ports', () => {
+    expect(formatPortRanges([443, 22, 80, 81, 82, 22, 8080])).toBe(
+      '22,80-82,443,8080',
+    );
+  });
+
+  it('turns the full port space into a single range', () => {
+    const all = Array.from({ length: 65535 }, (_, i) => i + 1);
+    expect(formatPortRanges(all)).toBe('1-65535');
   });
 });
 

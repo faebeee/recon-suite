@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MAX_PORTS_PER_SCAN, PORT_PRESETS, TOOL_CATALOG } from '@recon/shared';
+import { PORT_PRESETS, TOOL_CATALOG } from '@recon/shared';
 import { Segmented } from '@/components/cyber';
 import {
   FormOption,
@@ -7,6 +7,7 @@ import {
   ToolPage,
   ToolResultView,
 } from '@/components/tool';
+import { parsePorts } from '@/lib/ports';
 import { useToolRunner } from '@/lib/use-tool-runner';
 import { PortsResults } from './ports-results';
 import { portsIntelView } from './ports-intel-view';
@@ -15,23 +16,6 @@ type Preset = keyof typeof PORT_PRESETS | 'custom';
 const PRESETS = [...Object.keys(PORT_PRESETS), 'custom'].map((value) => ({
   value: value as Preset,
 }));
-
-function parsePorts(text: string): number[] {
-  return text
-    .split(/[\s,]+/)
-    .flatMap((part) => {
-      const range = /^(\d+)-(\d+)$/.exec(part);
-      if (!range) return part ? [Number(part)] : [];
-      const [from, to] = [Number(range[1]), Number(range[2])];
-      return Array.from(
-        {
-          length: Math.max(0, Math.min(to - from + 1, MAX_PORTS_PER_SCAN + 1)),
-        },
-        (_, i) => from + i,
-      );
-    })
-    .filter((n) => !Number.isNaN(n));
-}
 
 export function PortsTool({ initialTarget }: { initialTarget?: string }) {
   const [preset, setPreset] = useState<Preset>('common');
@@ -74,7 +58,7 @@ export function PortsTool({ initialTarget }: { initialTarget?: string }) {
               className="h-8 w-full max-w-sm border border-input bg-background/60 px-2 text-sm outline-none focus:border-primary"
             />
             <span className="text-[11px] text-muted-foreground">
-              max {MAX_PORTS_PER_SCAN}
+              e.g. 1-65535 for all ports
             </span>
           </FormOption>
         )}

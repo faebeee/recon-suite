@@ -512,10 +512,10 @@ don't answer 404, gobuster refuses to run; the error names the response size to 
 TCP connect check: each port is `open`, `closed` (refused) or `filtered` (no answer within the
 timeout).
 
-| Option      | Default             | Values                                                                               |
-| ----------- | ------------------- | ------------------------------------------------------------------------------------ |
-| `ports`     | the `common` preset | 1 to 64 ports. UI presets: common, web, mail, database, custom (`22, 80, 8000-8010`) |
-| `timeoutMs` | `1500`              | 250-5000                                                                             |
+| Option      | Default             | Values                                                                                                        |
+| ----------- | ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `ports`     | the `common` preset | 1 to 65535 ports (`1-65535` scans all). UI presets: common, web, mail, database, custom (`22, 80, 8000-8010`) |
+| `timeoutMs` | `1500`              | 250-5000                                                                                                      |
 
 ### N-02 Host Scan
 
@@ -538,10 +538,10 @@ Connects to ports where the server speaks first and reads its greeting once, wit
 anything (implicit-TLS ports 465, 636, 993, 995 complete a TLS handshake first). Identifies
 SSH, FTP, SMTP, IMAP, POP3 and MySQL/MariaDB products and versions, with a link to CVE Lookup.
 
-| Option      | Default                                        | Values     |
-| ----------- | ---------------------------------------------- | ---------- |
-| `ports`     | 21, 22, 25, 110, 143, 465, 587, 993, 995, 3306 | 1-16 ports |
-| `timeoutMs` | `3000`                                         | 500-8000   |
+| Option      | Default                                        | Values        |
+| ----------- | ---------------------------------------------- | ------------- |
+| `ports`     | 21, 22, 25, 110, 143, 465, 587, 993, 995, 3306 | 1-65535 ports |
+| `timeoutMs` | `3000`                                         | 500-8000      |
 
 States: `banner`, `silent` (connected, but the service waits for the client, e.g. HTTP),
 `closed`, `filtered`, `error`.
@@ -556,7 +556,7 @@ versions to CVE Lookup and records one `info` finding per open port.
 | Option             | Default | Values                                         |
 | ------------------ | ------- | ---------------------------------------------- |
 | `topPorts`         | `100`   | `100` or `1000` (nmap's most common TCP ports) |
-| `ports`            | not set | 1-1000 explicit ports; replaces `topPorts`     |
+| `ports`            | not set | 1-65535 explicit ports; replaces `topPorts`    |
 | `serviceDetection` | `true`  | `false` for a plain port scan (faster)         |
 
 Runs nmap on the API host. Scans

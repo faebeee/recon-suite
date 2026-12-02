@@ -21,7 +21,7 @@ export interface NmapArgsOptions {
  */
 export function buildNmapArgs(o: NmapArgsOptions): string[] {
   const portArgs = o.ports?.length
-    ? ['-p', [...new Set(o.ports)].sort((a, b) => a - b).join(',')]
+    ? ['-p', formatPortRanges(o.ports)]
     : ['--top-ports', String(o.topPorts)];
   return [
     '-sT',
@@ -38,6 +38,23 @@ export function buildNmapArgs(o: NmapArgsOptions): string[] {
     '-',
     o.address,
   ];
+}
+
+/**
+ * Deduplicated, sorted nmap port spec with consecutive ports collapsed into ranges:
+ * [443, 22, 80, 81, 82] -> "22,80-82,443". Keeps the argument short for large scans.
+ */
+export function formatPortRanges(ports: number[]): string {
+  const sorted = [...new Set(ports)].sort((a, b) => a - b);
+  const parts: string[] = [];
+  for (let i = 0; i < sorted.length;) {
+    const start = sorted[i]!;
+    let end = start;
+    while (sorted[i + 1] === end + 1) end = sorted[++i]!;
+    parts.push(start === end ? String(start) : `${start}-${end}`);
+    i++;
+  }
+  return parts.join(',');
 }
 
 export type ParsedNmap = Pick<
